@@ -2,8 +2,11 @@
 # Publishing a release there writes, on the gh-pages branch that GitHub Pages
 # serves at https://updates.getmitori.com (ADR-0008, ADR-0009):
 #   stable/latest.json         what installed apps read to offer the version
-#   stable/Mitori.appinstaller what the website links for a first install
-# The notes are the release's text as published.
+#   stable/download/           what the website links: forwards to the download
+#   stable/Mitori.appinstaller for a signed MSIX: what Windows installs from
+# A release holds a signed .msix, or until there is a code signing certificate
+# the unsigned EXE installer (-setup.exe). The notes are the release's text as
+# published.
 name: Publish latest.json
 
 on:
@@ -22,26 +25,46 @@ jobs:
         with:
           ref: gh-pages
 
-      - name: Write stable/latest.json and stable/Mitori.appinstaller
+      - name: Write stable/
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
           SITE: https://updates.getmitori.com
         run: |
           release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG")
-          url=$(jq -r '.assets[] | select(.name | endswith(".msix")) | .browser_download_url' <<<"$release")
-          if [ -z "$url" ] || [ "$(wc -l <<<"$url")" -ne 1 ]; then echo "::error::The release needs exactly one .msix"; exit 1; fi
+          asset() { jq -r --arg end "$1" '.assets[] | select(.name | ascii_downcase | endswith($end)) | .browser_download_url' <<<"$release"; }
+          msix=$(asset ".msix"); exe=$(asset "-setup.exe")
+          if [ -n "$msix" ] && [ -z "$exe" ] && [ "$(wc -l <<<"$msix")" -eq 1 ]; then url=$msix
+          elif [ -n "$exe" ] && [ -z "$msix" ] && [ "$(wc -l <<<"$exe")" -eq 1 ]; then url=$exe
+          else echo "::error::The release needs exactly one .msix or one -setup.exe"; exit 1; fi
 
-          curl -sfL "$url" -o package.msix
-          sha256=$(sha256sum package.msix | cut -d' ' -f1)
-          # Name, Publisher and Version as the package itself says.
-          identity=$(unzip -p package.msix AppxManifest.xml | grep -o '<Identity [^>]*>')
-          attr() { grep -o " $1=\"[^\"]*\"" <<<"$identity" | cut -d'"' -f2; }
-          name=$(attr Name); publisher=$(attr Publisher); version=$(attr Version)
-          rm package.msix
-          if [ "$version" != "${TAG#v}.0" ]; then echo "::error::The package is version $version, the tag $TAG"; exit 1; fi
+          curl -sfL "$url" -o package
+          sha256=$(sha256sum package | cut -d' ' -f1)
+          mkdir -p stable/download
 
-          mkdir -p stable
+          if [ "$url" = "$msix" ]; then
+            # Name, Publisher and Version as the package itself says.
+            identity=$(unzip -p package AppxManifest.xml | grep -o '<Identity [^>]*>')
+            attr() { grep -o " $1=\"[^\"]*\"" <<<"$identity" | cut -d'"' -f2; }
+            name=$(attr Name); publisher=$(attr Publisher); version=$(attr Version)
+            if [ "$version" != "${TAG#v}.0" ]; then echo "::error::The package is version $version, the tag $TAG"; exit 1; fi
+            # No UpdateSettings: Windows never updates on its own; the app offers
+            # each version itself (ADR-0009). 2017/2: Windows 10 rejects 2021.
+            cat > stable/Mitori.appinstaller <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2017/2"
+            Version="$version" Uri="$SITE/stable/Mitori.appinstaller">
+            <MainPackage Name="$name" Publisher="$publisher" Version="$version"
+              ProcessorArchitecture="x64" Uri="$url" />
+          </AppInstaller>
+          EOF
+            download="$SITE/stable/Mitori.appinstaller"
+          else
+            rm -f stable/Mitori.appinstaller
+            download=$url
+          fi
+          rm package
+
           jq -n \
             --arg version "${TAG#v}" \
             --arg notes "$(jq -r '.body // ""' <<<"$release")" \
@@ -50,19 +73,16 @@ jobs:
             --arg sha256 "$sha256" \
             '{version: $version, notes: $notes, pubDate: $pubDate, url: $url, sha256: $sha256}' > stable/latest.json
 
-          # No UpdateSettings: Windows never updates on its own; the app offers
-          # each version itself (ADR-0009).
-          cat > stable/Mitori.appinstaller <<EOF
-          <?xml version="1.0" encoding="utf-8"?>
-          <AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2017/2"
-            Version="$version" Uri="$SITE/stable/Mitori.appinstaller">
-            <MainPackage Name="$name" Publisher="$publisher" Version="$version"
-              ProcessorArchitecture="x64" Uri="$url" />
-          </AppInstaller>
+          cat > stable/download/index.html <<EOF
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>Download Mitori</title>
+          <meta http-equiv="refresh" content="0; url=$download">
+          <p><a href="$download">Download Mitori ${TAG#v}</a></p>
           EOF
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stable/latest.json stable/Mitori.appinstaller
+          git add -A stable
           git commit -m "Offer version ${TAG#v}"
           git push
