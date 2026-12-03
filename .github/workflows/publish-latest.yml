@@ -1,0 +1,47 @@
+# Copy into the PUBLIC releases repository (docs/releasing.md).
+# Publishing a release there writes `stable/latest.json` on the gh-pages
+# branch, which GitHub Pages serves at https://updates.getmitori.com/stable/latest.json:
+# from then on, installed apps are offered this version. The notes are the
+# release's text as published.
+name: Publish latest.json
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  latest:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Write stable/latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG")
+          asset() { jq -r --arg end "$1" '.assets[] | select(.name | endswith($end)) | .browser_download_url' <<<"$release"; }
+          installer=$(asset "-setup.exe")
+          signature=$(curl -sfL "$(asset "-setup.exe.sig")")
+          if [ -z "$installer" ] || [ -z "$signature" ]; then echo "::error::The release needs the installer and its .sig"; exit 1; fi
+          mkdir -p stable
+          jq -n \
+            --arg version "${TAG#v}" \
+            --arg notes "$(jq -r '.body // ""' <<<"$release")" \
+            --arg pub_date "$(jq -r .published_at <<<"$release")" \
+            --arg signature "$signature" \
+            --arg url "$installer" \
+            '{version: $version, notes: $notes, pub_date: $pub_date,
+              platforms: {"windows-x86_64": {signature: $signature, url: $url}}}' > stable/latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stable/latest.json
+          git commit -m "Offer version ${TAG#v}"
+          git push
