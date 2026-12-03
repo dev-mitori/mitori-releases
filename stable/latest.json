@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "notes": "- **Organize & split match footage:** Import your videos, mark start and end points to cut them into individual matches, and track events, opponents, and belt history with quick search and filters.\r\n- **Break down every exchange:** Scrub with timeline zoom and frame-accurate playback to log positions, attempts, outcomes, responses, and scoring—or switch to Review mode to watch back your notes.\r\n- **Turn lessons into study playlists:** Jot down takeaways during review, triage them into ranked \"Work-on\" themes, and watch every clip for a theme back-to-back in the built-in player.\r\n- **Spot trends & scout opponents:** Track technique success, scoring, position time and flow, monthly trends, opponent history, and missed opportunities—with video playback and theme creation straight from your charts.\r\n- **Customize your setup & move fast:** Tailor your vocabulary of positions, techniques, and scoring rules, jump anywhere with keyboard shortcuts (`Ctrl+K` or `?`), and stay covered with auto-save, library backups, and background updates.",
+  "pubDate": "2026-12-03T19:26:45Z",
+  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.1.0/Mitori_0.1.0_x64-setup.exe",
+  "sha256": "a03ba23d6162fd97e0d7f2319ad38228a402098430f3cc99aa3d37807dcce6bb"
+}
