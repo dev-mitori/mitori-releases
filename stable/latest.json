@@ -1,7 +1,7 @@
 {
-  "version": "0.1.1",
-  "notes": "Editor & UI: Editor playhead head; Settings no longer scrolls the whole window.",
-  "pubDate": "2026-12-03T22:26:27Z",
-  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.1.1/Mitori_0.1.1_x64-setup.exe",
-  "sha256": "6b90e8efc71c2917e39f7ec20afdb4a4499a222355444e4a3e08a75b676267f7"
+  "version": "0.2.0",
+  "notes": "- Hide the Saved tick on editor notes\r\n- Bold the active lane; Ctrl+Up/Down switch lanes\r\n- Show the score as a Scoreboard at the playhead",
+  "pubDate": "2026-12-05T15:54:07Z",
+  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.2.0/Mitori_0.2.0_x64-setup.exe",
+  "sha256": "29044b275fe47a88d534e3547350814834d878fcac5366858532bdf1623e2324"
 }
