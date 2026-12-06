@@ -1,7 +1,7 @@
 {
-  "version": "0.3.0",
-  "notes": "- Integrated licensing\r\n- Added error tracking\r\n- Minor UI bug fixes\r",
-  "pubDate": "2026-12-06T21:16:31Z",
-  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.3.0/Mitori_0.3.0_x64-setup.exe",
-  "sha256": "cae384d114ee8b662f4e4d71ac617d57d09e7df2026a6eb5d695c9883b974a90"
+  "version": "0.3.1",
+  "notes": "<!-- Drafted from the commits since v0.3.0. Rewrite as 3-5 short points for athletes, then publish. -->\r\n\r\n### Other\r\n- Repository migration\r",
+  "pubDate": "2026-12-06T22:54:25Z",
+  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.3.1/Mitori_0.3.1_x64-setup.exe",
+  "sha256": "32997560cda548169957fe63e08ba4e33641e0c3a21f6b62749156cd434e75be"
 }
