@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
-  "notes": "- Hide the Saved tick on editor notes\r\n- Bold the active lane; Ctrl+Up/Down switch lanes\r\n- Show the score as a Scoreboard at the playhead",
-  "pubDate": "2026-12-05T15:54:07Z",
-  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.2.0/Mitori_0.2.0_x64-setup.exe",
-  "sha256": "29044b275fe47a88d534e3547350814834d878fcac5366858532bdf1623e2324"
+  "version": "0.3.0",
+  "notes": "- Integrated licensing\r\n- Added error tracking\r\n- Minor UI bug fixes\r",
+  "pubDate": "2026-12-06T21:16:31Z",
+  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.3.0/Mitori_0.3.0_x64-setup.exe",
+  "sha256": "cae384d114ee8b662f4e4d71ac617d57d09e7df2026a6eb5d695c9883b974a90"
 }
