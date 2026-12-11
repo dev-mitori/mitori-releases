@@ -1,7 +1,7 @@
 {
-  "version": "0.3.1",
-  "notes": "<!-- Drafted from the commits since v0.3.0. Rewrite as 3-5 short points for athletes, then publish. -->\r\n\r\n### Other\r\n- Repository migration\r",
-  "pubDate": "2026-12-06T22:54:25Z",
-  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.3.1/Mitori_0.3.1_x64-setup.exe",
-  "sha256": "32997560cda548169957fe63e08ba4e33641e0c3a21f6b62749156cd434e75be"
+  "version": "0.4.0",
+  "notes": "- Mitori now speaks German and Brazilian Portuguese: it follows your Windows language, or pick one in Settings\r\n- The built-in Positions and Techniques follow your language; names you gave them stay as you wrote them\r\n- Error messages and update notes appear in your language too\r\n\r\n## Deutsch\r\n\r\n- Mitori spricht jetzt Deutsch und brasilianisches Portugiesisch: Es folgt deiner Windows-Sprache, oder du wählst eine in den Einstellungen\r\n- Die mitgelieferten Positionen und Techniken folgen deiner Sprache; Namen, die du vergeben hast, bleiben, wie du sie geschrieben hast\r\n- Fehlermeldungen und Update-Hinweise erscheinen ebenfalls in deiner Sprache\r\n\r\n## Português\r\n\r\n- O Mitori agora fala alemão e português do Brasil: ele segue o idioma do seu Windows, ou você escolhe um nas Configurações\r\n- As posições e técnicas padrão seguem o seu idioma; os nomes que você deu continuam como você escreveu\r\n- Mensagens de erro e novidades das atualizações também aparecem no seu idioma",
+  "pubDate": "2026-12-11T10:04:33Z",
+  "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.4.0/Mitori_0.4.0_x64-setup.exe",
+  "sha256": "7e2c1ffbce407a21f93a055e85186f373c905d5b2efb7a8d407c088892a5a7b4"
 }
