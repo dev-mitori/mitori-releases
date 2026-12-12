@@ -1,0 +1,18 @@
+{
+  "version": "0.6.0",
+  "notes": "- Added macOS and Linux  \r\n\r\n## Deutsch\r\n\r\n- macOS and Linux hinzugefügt\r\n\r\n## Português\r\n\r\n- Adicionado suporte para macOS e Linux",
+  "pub_date": "2026-12-12T14:17:46Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.6.0/Mitori.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY0hZU05za2x1anZ0TjB3Vmg2ZHl5UVRBS0FqT3FTRHJ5b2lJdS80emZYdFZIQzhmU1JjdnozWGlDTXdyZ2ppQ2s2RWt4ZGY5K0FUWVcvNkthajcvY1hrWmFQeFdHNlE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDgzNzA3CWZpbGU6TWl0b3JpLmFwcC50YXIuZ3oJdmVyc2lvbjowLjYuMApNM2p3MkNJS3NWWndwdzloRTlNNWM1YjZFYW4xdEduQjRFOGc5bmJSSDBMelJkQXhCc3ZnRE5VWjhsVGRPb3p3MnEzNEpHdWZqWWE3QUFYbFFWR1VCQT09Cg=="
+    }
+  },
+  "download": {
+    "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.6.0/Mitori_0.6.0_aarch64.dmg",
+    "package": "dmg",
+    "sha256": "bcd5fe6deb6c45512fd3bc272d83bfc97a42a4e444d1aba69be7bfefb2dc15c9",
+    "status": "preview",
+    "minimumSystem": "macOS 13.3+; Apple Silicon"
+  }
+}

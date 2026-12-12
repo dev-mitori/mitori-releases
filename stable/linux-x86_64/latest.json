@@ -1,0 +1,18 @@
+{
+  "version": "0.6.0",
+  "notes": "- Added macOS and Linux  \r\n\r\n## Deutsch\r\n\r\n- macOS and Linux hinzugefügt\r\n\r\n## Português\r\n\r\n- Adicionado suporte para macOS e Linux",
+  "pub_date": "2026-12-12T14:17:46Z",
+  "platforms": {
+    "linux-x86_64": {
+      "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.6.0/Mitori_0.6.0_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY0hZU05za2x1aml4RkUyMkhpWlBHYXgxK2RUc2pLaDJhSk9hYWgzdUxZWS84OFZtZTFDTDd4MWVYamN1STdOaWU4blE5OHhvOGZuTUFXeWJjSUxSVkk2NGpEYTV0bkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDg0Nzg1CWZpbGU6TWl0b3JpXzAuNi4wX2FtZDY0LkFwcEltYWdlCXZlcnNpb246MC42LjAKYTN6bUlnOEhORG1MYmxmOEdERzU2cDFtZEFRMmozZ3BGUWsxQlBCdHQvUUhCUmhqRDREc0k1OTd1WnRyZWNjeU1Mekh4VFo1eWtXNVBQVzZVUDUxQ0E9PQo="
+    }
+  },
+  "download": {
+    "url": "https://github.com/dev-mitori/mitori-releases/releases/download/v0.6.0/Mitori_0.6.0_amd64.AppImage",
+    "package": "appimage",
+    "sha256": "89827b424e9cdeae4517ed66ea4509b0e66061aec6e7df00dce73ed618e1f548",
+    "status": "preview",
+    "minimumSystem": "Ubuntu 24.04/26.04; x86_64; FUSE 2"
+  }
+}
